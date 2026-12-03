@@ -779,14 +779,14 @@
 
   "settings_troubleshooting_title": "Troubleshooting",
 
-  "settings_troubleshooting_rerun_check": "Erneut überprüfen",
-  "settings_troubleshooting_rerun_check_error": "Beim erneuten Überprüfen ist ein Fehler aufgetreten.",
+  "settings_troubleshooting_rerun_check": "Re-check",
+  "settings_troubleshooting_rerun_check_error": "An error occurred while re-checking.",
 
   "settings_troubleshooting_test_mail_title": "Send test email",
   "settings_troubleshooting_test_mail_label": "Email address",
   "settings_troubleshooting_test_mail_send": "Send",
   "settings_troubleshooting_test_mail_no_address": "Please enter an email address.",
-  "settings_troubleshooting_test_mail_error": "Beim Senden der Test-E-Mail ist ein Fehler aufgetreten.",
+  "settings_troubleshooting_test_mail_error": "An error occurred while sending the test email.",
   "settings_troubleshooting_test_mail_success": "A test email was sent successfully.",
 
   "settings_troubleshooting_test_websockets": "WebSocket test",
@@ -808,7 +808,7 @@
   "settings_scrobbling_not_configured": "Not configured",
   "settings_scrobbling_unknown_error": "Scrobbling failed for an unknown reason.",
 
-  "settings_scrobbling_listenbrainz_token": "Benutzer-Token",
+  "settings_scrobbling_listenbrainz_token": "User token",
 
 
   "permissions_change_server_settings": "Change Server Settings",
