@@ -45,6 +45,7 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
 
   final List<_WebsocketFrame> _wsFrames = [];
   bool _checkingWs = false;
+  bool _sendingTestMail = false;
 
   @override
   void dispose() {
@@ -89,12 +90,18 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
   }
 
   Future<void> _sendTestMail() async {
+    if (_sendingTestMail) return;
+
     final address = _emailTextController.text;
 
     if (address.isEmpty && (_authState.user?.email == null || _authState.user!.email!.isEmpty)) {
       await Dialogs.showInfoDialog(context, _lm.settings_troubleshooting_test_mail_no_address);
       return;
     }
+
+    setState(() {
+      _sendingTestMail = true;
+    });
 
     try {
       await _apiManager.service.sendTestEmail(address);
@@ -105,6 +112,11 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
     catch (e, st) {
       if (!mounted) return;
       ErrorHandler.showErrorDialog(context, _lm.settings_troubleshooting_test_mail_error, error: e, stackTrace: st);
+    }
+    finally {
+      setState(() {
+        _sendingTestMail = false;
+      });
     }
   }
 
@@ -238,7 +250,7 @@ class _TroubleshootingPageState extends State<TroubleshootingPage> {
                         )
                       ),
                       FilledButton.icon(
-                        onPressed: _sendTestMail,
+                        onPressed: _sendingTestMail ? null : _sendTestMail,
                         icon: const Icon(Icons.send),
                         label: Text(_lm.settings_troubleshooting_test_mail_send),
                         iconAlignment: IconAlignment.end,
