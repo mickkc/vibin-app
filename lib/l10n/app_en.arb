@@ -1,4 +1,6 @@
 {
+  "language_code": "en",
+
   "app_name": "Vibin''",
   "welcome_message": "Welcome to Vibin''!",
 
@@ -774,6 +776,24 @@
 
   "settings_server_security_totp_mail_validity_title": "TOTP-Mail expiration",
   "settings_server_security_totp_mail_validity_desc": "How long two-factor authentication codes sent via mail remain valid.",
+
+  "settings_troubleshooting_title": "Troubleshooting",
+
+  "settings_troubleshooting_rerun_check": "Erneut überprüfen",
+  "settings_troubleshooting_rerun_check_error": "Beim erneuten Überprüfen ist ein Fehler aufgetreten.",
+
+  "settings_troubleshooting_test_mail_title": "Send test email",
+  "settings_troubleshooting_test_mail_label": "Email address",
+  "settings_troubleshooting_test_mail_send": "Send",
+  "settings_troubleshooting_test_mail_no_address": "Please enter an email address.",
+  "settings_troubleshooting_test_mail_error": "Beim Senden der Test-E-Mail ist ein Fehler aufgetreten.",
+  "settings_troubleshooting_test_mail_success": "A test email was sent successfully.",
+
+  "settings_troubleshooting_test_websockets": "WebSocket test",
+  "settings_troubleshooting_test_websockets_connection_closed": "Connection closed",
+  "settings_troubleshooting_test_websockets_start": "Start test",
+  "settings_troubleshooting_test_websockets_success": "Test failed.",
+  "settings_troubleshooting_test_websockets_error": "Test succeeded.",
 
 
   "settings_server_misc_title": "Miscellaneous",

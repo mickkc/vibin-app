@@ -46,6 +46,7 @@ import 'package:vibin_app/pages/settings/session_management_page.dart';
 import 'package:vibin_app/pages/settings/settings_page.dart';
 import 'package:vibin_app/pages/settings/streaming_settings_page.dart';
 import 'package:vibin_app/pages/settings/task_management_page.dart';
+import 'package:vibin_app/pages/settings/troubleshooting_page.dart';
 import 'package:vibin_app/pages/settings/widget_management_page.dart';
 import 'package:vibin_app/pages/upload_page.dart';
 import 'package:vibin_app/utils/error_handler.dart';
@@ -222,6 +223,7 @@ GoRouter configureRouter(AuthState authState) {
           GoRoute(path: '/settings/server/security', pageBuilder: (c, s) => _buildTransitionPage(child: const ServerSecuritySettingsPage(), key: s.pageKey)),
           GoRoute(path: '/settings/server/misc', pageBuilder: (c, s) => _buildTransitionPage(child: const ServerMiscSettingsPage(), key: s.pageKey)),
           GoRoute(path: '/settings/server/uploads', pageBuilder: (c, s) => _buildTransitionPage(child: const ServerUploadsSettingsPage(), key: s.pageKey)),
+          GoRoute(path: '/settings/server/troubleshooting', pageBuilder: (c, s) => _buildTransitionPage(child: const TroubleshootingPage(), key: s.pageKey))
         ],
       )
     ],

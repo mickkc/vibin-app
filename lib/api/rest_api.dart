@@ -54,6 +54,7 @@ import '../dtos/batch/batch_edit_result.dart';
 import '../dtos/create_metadata.dart';
 import '../dtos/scrobbling/scrobbler.dart';
 import '../dtos/tasks/task_dto.dart';
+import '../dtos/troubleshooting_check.dart';
 import '../dtos/uploads/pending_upload.dart';
 import '../dtos/widgets/shared_widget.dart';
 
@@ -424,6 +425,17 @@ abstract class ApiService {
 
   @POST("/api/tracks/edit/batch")
   Future<BatchEditResult> batchEditTracks(@Body() BatchEdit batchEdit);
+  
+  // Troubleshooting
+  
+  @GET("/api/troubleshooting")
+Future<List<TroubleshootingCheck>> getTroubleshootingStatus(@Query("lang") String? language);
+
+  @GET("/api/troubleshooting/check/{id}")
+  Future<TroubleshootingCheck> runStatusChecker(@Path("id") String id, @Query("lang") String? language);
+
+  @GET("/api/troublshooting/mail/test")
+  Future<Success> sendTestEmail(@Query("address") String? emailAddress);
 
   // Uploads
 
