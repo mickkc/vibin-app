@@ -1,4 +1,6 @@
 {
+  "language_code": "de",
+
   "app_name": "Vibin''",
   "welcome_message": "Willkommen bei Vibin''!",
 
@@ -487,7 +489,7 @@
   "settings_app_metadata_image_size_medium": "Mittel (256px)",
   "settings_app_metadata_image_size_large": "Groß (512px)",
 
-  "settings_app_manage_tasks_title": "Hintergrundaufgaben",
+  "settings_app_manage_tasks_title": "Hintergrund\u00ADaufgaben",
   "settings_app_manage_tasks_description": "Verwalte Aufgaben, die auf dem Server im Hintergrund ausgeführt werden.",
 
   "settings_app_integrations_title": "Integrationen",
@@ -780,6 +782,23 @@
   "settings_server_security_totp_mail_validity_title": "Gültigkeit von TOTP-E-Mails",
   "settings_server_security_totp_mail_validity_desc": "Dauer, wie lange der Code zur Zwei-Faktor-Authentifizierung in E-Mails gültig ist.",
 
+  "settings_troubleshooting_title": "Fehleranalyse",
+
+  "settings_troubleshooting_rerun_check": "Erneut überprüfen",
+  "settings_troubleshooting_rerun_check_error": "Beim erneuten Überprüfen ist ein Fehler aufgetreten.",
+
+  "settings_troubleshooting_test_mail_title": "Test-E-Mail senden",
+  "settings_troubleshooting_test_mail_label": "E-Mail-Adresse",
+  "settings_troubleshooting_test_mail_send": "Senden",
+  "settings_troubleshooting_test_mail_no_address": "Bitte gib eine E-Mail-Adresse ein.",
+  "settings_troubleshooting_test_mail_error": "Beim Senden der Test-E-Mail ist ein Fehler aufgetreten.",
+  "settings_troubleshooting_test_mail_success": "Eine Test-E-Mail wurde erfolgreich gesendet.",
+
+  "settings_troubleshooting_test_websockets": "WebSocket-Test",
+  "settings_troubleshooting_test_websockets_connection_closed": "Verbindung getrennt",
+  "settings_troubleshooting_test_websockets_start": "Test starten",
+  "settings_troubleshooting_test_websockets_success": "Test erfolgreich.",
+  "settings_troubleshooting_test_websockets_error": "Test fehlgeschlagen.",
 
   "settings_server_misc_title": "Sonstiges",
 
@@ -793,7 +812,7 @@
   "settings_scrobbling_not_configured": "Nicht konfiguriert",
   "settings_scrobbling_unknown_error": "Der Scrobbler ist aus einem unbekannten Grund fehlgeschlagen.",
 
-  "settings_scrobbling_listenbrainz_token": "User token",
+  "settings_scrobbling_listenbrainz_token": "Benutzer-Token",
 
   "permissions_change_server_settings": "Server-Einstellungen ändern",
   "permissions_change_own_settings": "Eigene Einstellungen ändern",

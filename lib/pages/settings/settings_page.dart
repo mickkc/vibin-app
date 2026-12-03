@@ -108,6 +108,12 @@ class _SettingsPageState extends State<SettingsPage> {
       Icons.miscellaneous_services, "/settings/server/misc",
       heroKey: "settings-server-misc",
     ),
+    AppSettingsCategory(
+      _lm.settings_troubleshooting_title,
+      Icons.troubleshoot, "/settings/server/troubleshooting",
+      heroKey: "settings-server-troubleshooting",
+      available: () => _authState.user?.isAdmin == true
+    )
   ].where((c) => c.isAvailable()).toList();
 
   @override
