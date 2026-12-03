@@ -111,7 +111,8 @@ class _SettingsPageState extends State<SettingsPage> {
     AppSettingsCategory(
       _lm.settings_troubleshooting_title,
       Icons.troubleshoot, "/settings/server/troubleshooting",
-      heroKey: "settings-server-troubleshooting"
+      heroKey: "settings-server-troubleshooting",
+      available: () => _authState.user?.isAdmin == true
     )
   ].where((c) => c.isAvailable()).toList();
 
