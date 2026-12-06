@@ -26,7 +26,7 @@ class SearchTrackMetadataDialog extends StatelessWidget {
       fetchMethod: (q, p) => apiManager.service.searchTrackMetadata(q, p),
       itemBuilder: (context, metadata, onTap) {
         return ListTile(
-          onTap: onTap,
+          onTap: () => onTap(metadata),
           leading: metadata.coverImageUrl == null ? null : NetworkImageWidget(
             url: metadata.coverImageUrl!,
             width: 50,

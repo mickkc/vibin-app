@@ -282,6 +282,8 @@
   "edit_track_search_lyrics": "Search Lyrics",
   "edit_track_lyrics_synced": "Synchronized",
   "edit_track_lyrics_unsynced": "Unsynchronized",
+  "edit_track_lyrics_fetching": "Fetching lyrics...",
+  "edit_track_lyrics_fetching_error": "An error occurred while fetching the lyric''s content.",
   "edit_track_lyrics_open": "Open",
   "edit_track_lyrics_shift_title": "Shift Lyrics Timing",
   "edit_track_lyrics_shift_amount": "Shift Amount (seconds)",

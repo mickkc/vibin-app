@@ -2,7 +2,8 @@ class LyricsMetadata {
   final String title;
   final String? artistName;
   final String? albumName;
-  final String content;
+  String? content;
+  final String? id;
   final bool synced;
   final int? duration;
 
@@ -10,7 +11,8 @@ class LyricsMetadata {
     required this.title,
     this.artistName,
     this.albumName,
-    required this.content,
+    this.content,
+    this.id,
     required this.synced,
     this.duration,
   });
@@ -21,6 +23,7 @@ class LyricsMetadata {
       artistName: json['artistName'],
       albumName: json['albumName'],
       content: json['content'],
+      id: json['id'],
       synced: json['synced'],
       duration: json['duration'],
     );

@@ -175,6 +175,9 @@ abstract class ApiService {
   @GET("/api/metadata/lyrics")
   Future<List<LyricsMetadata>> searchLyricsMetadata(@Query("q") String query, @Query("provider") String provider);
 
+  @GET("/api/metadata/lyrics/{provider}/{id}")
+  Future<String> getLyricsContent(@Path("provider") String provider, @Path("id") String lyricsId);
+
   @POST("/api/metadata/create")
   Future<CreateMetadataResult> createMetadata(@Body() CreateMetadata data);
 
