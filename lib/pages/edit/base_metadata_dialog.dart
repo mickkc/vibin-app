@@ -13,7 +13,7 @@ class BaseMetadataDialog<T> extends StatefulWidget {
   final String? initialSearch;
   final Function(T) onSelect;
   final Future<List<T>> Function(String, String) fetchMethod;
-  final ListTile Function(BuildContext, T, void Function() onTap) itemBuilder;
+  final ListTile Function(BuildContext, T, void Function(T) onTap) itemBuilder;
   final List<String> Function(MetadataSources) sourceSelector;
   final StringSettingsKey? defaultProviderSettingKey;
 
@@ -181,8 +181,8 @@ class _BaseMetadataDialogState<T> extends State<BaseMetadataDialog<T>> {
                     itemCount: results.length,
                     itemBuilder: (context, index) {
                       final item = results[index];
-                      return widget.itemBuilder(context, item, () {
-                        widget.onSelect(item);
+                      return widget.itemBuilder(context, item, (it) {
+                        widget.onSelect(it);
                         Navigator.of(context).pop();
                       });
                     },

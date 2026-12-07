@@ -28,7 +28,7 @@ class SearchArtistMetadataDialog extends StatelessWidget {
       fetchMethod: (q, p) => apiManager.service.searchArtistMetadata(q, p),
       itemBuilder: (context, metadata, onTap) {
         return ListTile(
-          onTap: onTap,
+          onTap: () => onTap(metadata),
           leading: metadata.pictureUrl == null ? null : NetworkImageWidget(
             url: metadata.pictureUrl!,
             width: 50,

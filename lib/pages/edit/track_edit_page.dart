@@ -228,7 +228,9 @@ class _TrackEditPageState extends State<TrackEditPage> {
         return SearchLyricsDialog(
           onSelect: (metadata) {
             setState(() {
-              _lyricsController.text = metadata.content;
+              if (metadata.content != null) {
+                _lyricsController.text = metadata.content ?? "";
+              }
             });
           },
           initialSearch: "${_artists.isEmpty ? "" : "${_artists.first.name} - "}${_titleController.text}",

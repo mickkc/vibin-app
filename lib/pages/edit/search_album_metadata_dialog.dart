@@ -33,7 +33,7 @@ class SearchAlbumMetadataDialog extends StatelessWidget {
         final yearStr = (metadata.year != null ? metadata.year!.toString() : "");
 
         return ListTile(
-          onTap: onTap,
+          onTap: () => onTap(metadata),
           leading: metadata.coverImageUrl == null ? null : NetworkImageWidget(
             url: metadata.coverImageUrl!,
             width: 50,
