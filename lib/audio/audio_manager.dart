@@ -77,6 +77,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   final _currentVolumeController = StreamController<double>.broadcast();
   Stream<double> get currentVolumeStream => _currentVolumeController.stream;
 
+  bool stopAfterTrack = false;
+
   // region Init
 
   AudioManager() {
@@ -191,6 +193,11 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
     }
 
     try {
+      if (stopAfterTrack) {
+        await stop();
+        return;
+      }
+
       if (_loopMode == LoopMode.one) {
         // Replay current track
         await audioPlayer.seek(Duration.zero);
