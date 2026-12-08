@@ -56,10 +56,29 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
     }
   }
 
+  String _buildSubtitle(LyricsMetadata metadata) {
+
+    final fields = List<String>.empty(growable: true);
+    final durationDiff = widget.duration == null || metadata.duration == null ? null : (widget.duration! - metadata.duration!).abs();
+
+    if (metadata.artistName != null) {
+      fields.add(metadata.artistName!);
+    }
+    if (metadata.albumName != null) {
+      fields.add(metadata.albumName!);
+    }
+    if (durationDiff != null) {
+      fields.add("${durationDiff < 0 ? "-" : "+"}${durationDiff / 1000}s");
+    }
+    if (metadata.synced != null) {
+      fields.add(metadata.synced! ? _lm.edit_track_lyrics_synced : _lm.edit_track_lyrics_unsynced);
+    }
+
+    return fields.join(", ");
+  }
+
   @override
   Widget build(BuildContext context) {
-    final apiManager = getIt<ApiManager>();
-    final lm = AppLocalizations.of(context)!;
 
     return BaseMetadataDialog(
       onSelect: widget.onSelect,
@@ -67,28 +86,21 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
         setState(() {
           _currentProvider = p;
         });
-        return apiManager.service.searchLyricsMetadata(q, p);
+        return _apiManager.service.searchLyricsMetadata(q, p);
       },
       itemBuilder: (context, item, onTap) {
-
-        final durationDiff = widget.duration == null || item.duration == null ? null : (widget.duration! - item.duration!).abs();
-        final subtitle = "${item.artistName != null ? "${item.artistName}, " : ""}"
-          "${item.albumName != null ? "${item.albumName}, " : ""}"
-          "${durationDiff == null ? "" : "${durationDiff < 0 ? "-" : "+"}${durationDiff / 1000}s, "}"
-          "${item.synced ? lm.edit_track_lyrics_synced : lm.edit_track_lyrics_unsynced}";
-
         return ListTile(
           title: Text(item.title),
-          subtitle: Text(subtitle),
+          subtitle: Text(_buildSubtitle(item)),
           onTap: () => onTap(item),
           trailing: IconButton(
             onPressed: () async {
               if (await loadContent(item) && context.mounted) {
-                Dialogs.showMessageDialog(context, lm.edit_track_lyrics, item.content!);
+                Dialogs.showMessageDialog(context, _lm.edit_track_lyrics, item.content!);
               }
             },
             icon: Icon(Icons.read_more),
-          tooltip: lm.edit_track_lyrics_open,
+          tooltip: _lm.edit_track_lyrics_open,
         ),);
       },
       sourceSelector: (sources) => sources.lyrics,
