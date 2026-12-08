@@ -4,7 +4,7 @@ class LyricsMetadata {
   final String? albumName;
   String? content;
   final String? id;
-  final bool synced;
+  final bool? synced;
   final int? duration;
 
   LyricsMetadata({
@@ -13,7 +13,7 @@ class LyricsMetadata {
     this.albumName,
     this.content,
     this.id,
-    required this.synced,
+    this.synced,
     this.duration,
   });
 
