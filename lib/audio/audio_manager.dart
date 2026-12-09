@@ -77,6 +77,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   final _currentVolumeController = StreamController<double>.broadcast();
   Stream<double> get currentVolumeStream => _currentVolumeController.stream;
 
+  bool stopAfterTrack = false;
+
   // region Init
 
   AudioManager() {
@@ -191,6 +193,11 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
     }
 
     try {
+      if (stopAfterTrack) {
+        await stop();
+        return;
+      }
+
       if (_loopMode == LoopMode.one) {
         // Replay current track
         await audioPlayer.seek(Duration.zero);
@@ -875,6 +882,7 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   Future<void> playFromQueueIds(List<int> ids, { int? startId, int? audioTypeId, String? audioType, bool? shuffle }) async {
 
     AudioType? parsedType;
+    stopAfterTrack = false;
 
     if (shuffle != null) _isShuffling = shuffle;
 
@@ -939,6 +947,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
       return;
     }
 
+    stopAfterTrack = false;
+
     if (shuffle != null) _isShuffling = shuffle;
     setAudioType(AudioType.playlist, data.playlist.id);
 
@@ -996,6 +1006,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
       return;
     }
 
+    stopAfterTrack = false;
+
     if (shuffle != null) _isShuffling = shuffle;
     setAudioType(AudioType.album, data.album.id);
 
@@ -1037,6 +1049,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   Future<void> playMinimalTrack(MinimalTrack track) async {
     await audioPlayer.stop();
 
+    stopAfterTrack = false;
+
     setAudioType(AudioType.tracks, null);
 
     final streamable = await _getStreamablesFromIds([track.id]);
@@ -1052,6 +1066,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   /// Plays the specified minimal track within the provided queue of minimal tracks.
   Future<void> playMinimalTrackWithQueue(MinimalTrack track, List<MinimalTrack> queue) async {
     await audioPlayer.stop();
+
+    stopAfterTrack = false;
 
     setAudioType(AudioType.tracks, null);
 
@@ -1077,6 +1093,8 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   /// Plays the specified track, replacing the current queue.
   Future<void> playTrack(Track track) async {
     await audioPlayer.stop();
+
+    stopAfterTrack = false;
 
     setAudioType(AudioType.tracks, null);
 
