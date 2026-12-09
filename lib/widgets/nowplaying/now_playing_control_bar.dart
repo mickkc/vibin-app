@@ -52,12 +52,11 @@ class _NowPlayingControlBarState extends State<NowPlayingControlBar> {
       builder: (context) {
         return Padding(
           padding: const EdgeInsets.all(16.0),
-          child: ListView(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               const VolumeSlider(),
-              const SpeedSlider(),
+              const SpeedSlider()
             ],
           ),
         );
