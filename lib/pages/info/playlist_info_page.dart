@@ -5,7 +5,9 @@ import 'package:vibin_app/dtos/playlist/playlist_data.dart';
 import 'package:vibin_app/dtos/shuffle_state.dart';
 import 'package:vibin_app/extensions.dart';
 import 'package:vibin_app/mock/mock_playlists.dart';
+import 'package:vibin_app/utils/hero_id_generator.dart';
 import 'package:vibin_app/widgets/bars/playlist_action_bar.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/date_footer.dart';
 import 'package:vibin_app/widgets/future_content.dart';
 import 'package:vibin_app/widgets/sliver_future_content.dart';
@@ -42,18 +44,22 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
 
     return FutureContent(
       future: playlistDataFuture,
-      mockData: () { return getMockedPlaylistData(); },
+      mockData: getMockedPlaylistData,
       builder: (context, data) {
         return Column(
           mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text(
-              data.playlist.name,
-              style: Theme.of(context).textTheme.headlineMedium,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 1
+            ConditionalHero(
+              tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "title"),
+              flightShuttleBuilder: textHeroFlightShuttleBuilder,
+              child: Text(
+                data.playlist.name,
+                style: Theme.of(context).textTheme.headlineMedium,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1
+              ),
             ),
             if (data.playlist.description.isNotEmpty) ... [
               Text(
@@ -131,10 +137,13 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 columnBuilder: (context, constraints) {
                   return [
-                    NetworkImageWidget(
-                      url: "/api/playlists/${widget.playlistId}/image",
-                      width: constraints.maxWidth * 0.75,
-                      height: constraints.maxWidth * 0.75
+                    ConditionalHero(
+                      tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                      child: NetworkImageWidget(
+                        url: "/api/playlists/${widget.playlistId}/image",
+                        width: constraints.maxWidth * 0.75,
+                        height: constraints.maxWidth * 0.75
+                      ),
                     ),
                     SizedBox(
                       width: constraints.maxWidth,
@@ -144,10 +153,13 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
                 },
                 rowBuilder: (context, constraints) {
                   return [
-                    NetworkImageWidget(
-                      url: "/api/playlists/${widget.playlistId}/image?quality=256",
-                      width: 200,
-                      height: 200
+                    ConditionalHero(
+                      tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                      child: NetworkImageWidget(
+                        url: "/api/playlists/${widget.playlistId}/image?quality=256",
+                        width: 200,
+                        height: 200
+                      ),
                     ),
                     Expanded(
                       child: _playlistInfo(context, _playlistDataFuture)

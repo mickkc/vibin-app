@@ -7,6 +7,8 @@ import 'package:vibin_app/mock/mock_tracks.dart';
 import 'package:vibin_app/settings/enums/track_info_field.dart';
 import 'package:vibin_app/settings/setting_definitions.dart';
 import 'package:vibin_app/settings/settings_manager.dart';
+import 'package:vibin_app/utils/hero_id_generator.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/tag_widget.dart';
 import 'package:vibin_app/widgets/track_listen_duration.dart';
 
@@ -59,11 +61,14 @@ class TrackInfoView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 16,
           children: [
-            Text(
-              track.title,
-              style: Theme.of(context).textTheme.headlineMedium,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
+            ConditionalHero(
+              tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "title"),
+              child: Text(
+                track.title,
+                style: Theme.of(context).textTheme.headlineMedium,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+              ),
             ),
             Wrap(
               runAlignment: WrapAlignment.center,

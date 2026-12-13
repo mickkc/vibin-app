@@ -11,7 +11,9 @@ import 'package:vibin_app/l10n/app_localizations.dart';
 import 'package:vibin_app/main.dart';
 import 'package:vibin_app/pages/column_page.dart';
 import 'package:vibin_app/sections/section_header.dart';
+import 'package:vibin_app/utils/hero_id_generator.dart';
 import 'package:vibin_app/utils/image_utils.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/date_footer.dart';
 import 'package:vibin_app/widgets/future_content.dart';
 import 'package:vibin_app/widgets/network_image.dart';
@@ -133,11 +135,15 @@ class ArtistInfoPage extends StatelessWidget {
       spacing: 16,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          artist.name,
-          style: Theme.of(context).textTheme.headlineMedium,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1,
+        ConditionalHero(
+          tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "title"),
+          flightShuttleBuilder: textHeroFlightShuttleBuilder,
+          child: Text(
+            artist.name,
+            style: Theme.of(context).textTheme.headlineMedium,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+          ),
         ),
         if (artist.description.isNotEmpty)
           Text(
@@ -182,11 +188,14 @@ class ArtistInfoPage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                NetworkImageWidget(
-                  url: ImageUtils.buildUrl(artist.imageId, ImageType.artist, 256),
-                  width: width > 600 ? 200 : width / 4,
-                  height: width > 600 ? 200 : width / 4,
-                  borderRadius: BorderRadius.circular(width * 0.375),
+                ConditionalHero(
+                  tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                  child: NetworkImageWidget(
+                    url: ImageUtils.buildUrl(artist.imageId, ImageType.artist, 256),
+                    width: width > 600 ? 200 : width / 4,
+                    height: width > 600 ? 200 : width / 4,
+                    borderRadius: BorderRadius.circular(width * 0.375),
+                  ),
                 ),
                 Expanded(
                   child: _artistInfo(context, artist)

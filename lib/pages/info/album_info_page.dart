@@ -7,8 +7,10 @@ import 'package:vibin_app/extensions.dart';
 import 'package:vibin_app/main.dart';
 import 'package:vibin_app/mock/mock_album.dart';
 import 'package:vibin_app/pages/column_page.dart';
+import 'package:vibin_app/utils/hero_id_generator.dart';
 import 'package:vibin_app/utils/image_utils.dart';
 import 'package:vibin_app/widgets/bars/album_action_bar.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/date_footer.dart';
 import 'package:vibin_app/widgets/future_content.dart';
 import 'package:vibin_app/widgets/icon_text.dart';
@@ -35,11 +37,15 @@ class AlbumInfoPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
       children: [
-        Text(
-          data.album.title,
-          style: theme.textTheme.headlineMedium,
-          overflow: TextOverflow.ellipsis,
-          maxLines: 1
+        ConditionalHero(
+          tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "title"),
+          flightShuttleBuilder: textHeroFlightShuttleBuilder,
+          child: Text(
+            data.album.title,
+            style: theme.textTheme.headlineMedium,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1
+          ),
         ),
         if (data.album.description.isNotEmpty)
           Text(
@@ -99,20 +105,26 @@ class AlbumInfoPage extends StatelessWidget {
                   spacing: 32,
                   rowBuilder: (context, constraints) {
                     return [
-                      NetworkImageWidget(
-                        url: ImageUtils.buildUrl(data.album.coverId, ImageType.album, 256),
-                        width: 200,
-                        height: 200
+                      ConditionalHero(
+                        tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                        child: NetworkImageWidget(
+                          url: ImageUtils.buildUrl(data.album.coverId, ImageType.album, 256),
+                          width: 200,
+                          height: 200
+                        ),
                       ),
                       Expanded(child: _albumInfo(context, data))
                     ];
                   },
                   columnBuilder: (context, constraints) {
                     return [
-                      NetworkImageWidget(
-                        url: ImageUtils.buildUrl(data.album.coverId, ImageType.album, null),
-                        width: constraints.maxWidth * 0.75,
-                        height: constraints.maxWidth * 0.75
+                      ConditionalHero(
+                        tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                        child: NetworkImageWidget(
+                          url: ImageUtils.buildUrl(data.album.coverId, ImageType.album, null),
+                          width: constraints.maxWidth * 0.75,
+                          height: constraints.maxWidth * 0.75
+                        ),
                       ),
                       SizedBox(
                         width: constraints.maxWidth,
