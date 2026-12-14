@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vibin_app/pages/column_page.dart';
+import 'package:vibin_app/widgets/settings/int_slider_settings_field.dart';
 
 import '../../dialogs/lyrics_dialog.dart';
 import '../../l10n/app_localizations.dart';
@@ -134,6 +135,16 @@ class AppearanceSettingsPage extends StatelessWidget {
           onChanged: (design) {
             LyricsDialog.lyricsDesignNotifier.value = design;
           },
+        ),
+
+        IntSliderSettingsInputField(
+          settingsKey: Settings.animationDuration,
+          icon: Icons.animation,
+          label: lm.settings_app_page_animation_duration_title,
+          description: lm.settings_app_page_animation_duration_description,
+          min: 0,
+          max: 1000,
+          step: 50,
         ),
 
         const Divider(),
