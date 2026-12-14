@@ -72,6 +72,8 @@ class PopObserver extends NavigatorObserver {
 Page<void> _buildTransitionPage({required Widget child, required LocalKey? key}) {
   final duration = getIt<SettingsManager>().get(Settings.animationDuration);
 
+  if (duration == 0) return NoTransitionPage(key: key, child: child);
+
   return CustomTransitionPage<void>(
     key: key,
     child: child,
