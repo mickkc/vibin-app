@@ -435,6 +435,9 @@
   "settings_app_lyrics_design_dynamic_dark": "Dynamisch (Dunkel)",
   "settings_app_lyrics_design_dynamic_light": "Dynamisch (Hell)",
 
+  "settings_app_page_animation_duration_title": "Animations-Dauer",
+  "settings_app_page_animation_duration_description": "App muss neu gestartet werden, um diese Einstellung anzuwenden.",
+
   "settings_app_accent_color_title": "Akzentfarbe",
   "settings_app_accent_color_not_supported": "Das gewählte Farbschema unterstützt keine Akzentfarben.",
 

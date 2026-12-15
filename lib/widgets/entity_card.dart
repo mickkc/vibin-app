@@ -4,7 +4,9 @@ import 'package:skeletonizer/skeletonizer.dart';
 import 'package:vibin_app/dialogs/add_track_to_playlist_dialog.dart';
 import 'package:vibin_app/dtos/track/track.dart';
 import 'package:vibin_app/l10n/app_localizations.dart';
+import 'package:vibin_app/utils/hero_id_generator.dart';
 import 'package:vibin_app/utils/image_utils.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/icon_text.dart';
 import 'package:vibin_app/widgets/network_image.dart';
 
@@ -40,6 +42,8 @@ class EntityCard extends StatefulWidget {
 }
 
 class _EntityCardState extends State<EntityCard> {
+
+  final String _heroId = HeroIdGenerator.getHeroId();
   late String _coverUrl;
 
   @override
@@ -112,7 +116,9 @@ class _EntityCardState extends State<EntityCard> {
       EntityCardType.playlist => "/playlists/${widget.entity.id}",
       EntityCardType.user => "/users/${widget.entity.id}"
     };
-    GoRouter.of(context).push(route);
+    GoRouter.of(context).push(route, extra: {
+      "heroId": _heroId
+    });
     widget.onNavigate?.call();
   }
 
@@ -224,51 +230,62 @@ class _EntityCardState extends State<EntityCard> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                AspectRatio(
-                  aspectRatio: 1,
-                  child: Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: widget.type == EntityCardType.artist || widget.type == EntityCardType.user
-                            ? BorderRadius.circular(widget.coverSize / 2)
-                            : BorderRadius.circular(8),
-                        child: NetworkImageWidget(
-                          url: _coverUrl,
-                          width: widget.coverSize,
-                          height: widget.coverSize,
-                          fit: BoxFit.contain,
-                        ),
-                      ),
-                      if (widget.badge != null)
-                        Positioned(
-                          top: 4,
-                          right: 4,
-                          child: Skeleton.keep(
-                            child: widget.badge!,
+                Hero(
+                  tag: "$_heroId-cover",
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: widget.type == EntityCardType.artist || widget.type == EntityCardType.user
+                              ? BorderRadius.circular(widget.coverSize / 2)
+                              : BorderRadius.circular(8),
+                          child: NetworkImageWidget(
+                            url: _coverUrl,
+                            width: widget.coverSize,
+                            height: widget.coverSize,
+                            fit: BoxFit.contain,
                           ),
                         ),
-                    ],
+                        if (widget.badge != null)
+                          Positioned(
+                            top: 4,
+                            right: 4,
+                            child: Skeleton.keep(
+                              child: widget.badge!,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  _getTitle(),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
+                Hero(
+                  tag: "$_heroId-title",
+                  flightShuttleBuilder: textHeroFlightShuttleBuilder,
+                  child: Text(
+                    _getTitle(),
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1
                   ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  _getDescription(context),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                Hero(
+                  tag: "$_heroId-subtitle",
+                  flightShuttleBuilder: textHeroFlightShuttleBuilder,
+                  child: Text(
+                    _getDescription(context),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    maxLines: 1
                   ),
-                  overflow: TextOverflow.ellipsis,
-                  maxLines: 1
                 ),
               ],
             ),

@@ -11,11 +11,13 @@ import 'package:vibin_app/pages/info/user/tabs/user_permissions_tab.dart';
 import 'package:vibin_app/pages/info/user/tabs/user_playlists_tab.dart';
 import 'package:vibin_app/pages/info/user/tabs/user_uploads_tab.dart';
 import 'package:vibin_app/utils/image_utils.dart';
+import 'package:vibin_app/widgets/conditional_hero.dart';
 import 'package:vibin_app/widgets/future_content.dart';
 import 'package:vibin_app/widgets/network_image.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../main.dart';
+import '../../../utils/hero_id_generator.dart';
 
 class UserInfoPage extends StatefulWidget {
   final int userId;
@@ -94,19 +96,30 @@ class _UserInfoPageState extends State<UserInfoPage> with SingleTickerProviderSt
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  NetworkImageWidget(
-                    url: ImageUtils.buildUrl(user.imageId, ImageType.user, 128),
-                    width: 100,
-                    height: 100,
-                    borderRadius: BorderRadius.circular(50)
+                  ConditionalHero(
+                    tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "cover"),
+                    child: NetworkImageWidget(
+                      url: ImageUtils.buildUrl(user.imageId, ImageType.user, 128),
+                      width: 100,
+                      height: 100,
+                      borderRadius: BorderRadius.circular(50)
+                    ),
                   ),
                   Expanded(
                     child: Column(
                       spacing: 8,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(user.displayName ?? user.username, style: Theme.of(context).textTheme.headlineMedium),
-                        Text(user.username),
+                        ConditionalHero(
+                          tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "title"),
+                          child: Text(
+                            user.displayName ?? user.username,
+                            style: Theme.of(context).textTheme.headlineMedium)
+                        ),
+                        ConditionalHero(
+                          tag: HeroIdGenerator.getHeroIdFromParameters(context, suffix: "subtitle"),
+                          child: Text(user.username)
+                        ),
                       ],
                     ),
                   )

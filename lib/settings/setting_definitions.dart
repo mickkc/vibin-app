@@ -16,6 +16,7 @@ class Settings {
   static final accentColor = ColorSettingsKey("accentColor", Colors.green);
   static final lyricsDesign = EnumSettingsKey("lyricsDesign", LyricsDesign.dynamic, LyricsDesign.values);
   static final language = EnumSettingsKey("language", null, supportedLanguages);
+  static final animationDuration = IntSettingsKey("animationDuration", 300);
 
   static final showOwnPlaylistsByDefault = BoolSettingsKey("showOwnPlaylistsByDefault", true);
   static final showSinglesInAlbumsByDefault = BoolSettingsKey("showSinglesInAlbumsByDefault", false);

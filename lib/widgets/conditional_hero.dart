@@ -40,7 +40,7 @@ Widget textHeroFlightShuttleBuilder(
   final isPush = direction == HeroFlightDirection.push;
   final startStyle = isPush ? fromStyle : toStyle;
   final endStyle = isPush ? toStyle : fromStyle;
-  final text = isPush ? toText.data : fromText.data;
+  final text = isPush ? fromText.data : toText.data;
 
   return Material(
     type: MaterialType.transparency,

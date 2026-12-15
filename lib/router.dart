@@ -49,6 +49,8 @@ import 'package:vibin_app/pages/settings/task_management_page.dart';
 import 'package:vibin_app/pages/settings/troubleshooting_page.dart';
 import 'package:vibin_app/pages/settings/widget_management_page.dart';
 import 'package:vibin_app/pages/upload_page.dart';
+import 'package:vibin_app/settings/setting_definitions.dart';
+import 'package:vibin_app/settings/settings_manager.dart';
 import 'package:vibin_app/utils/error_handler.dart';
 import 'package:vibin_app/utils/image_utils.dart';
 import 'package:vibin_app/widgets/network_image.dart';
@@ -68,6 +70,10 @@ class PopObserver extends NavigatorObserver {
 }
 
 Page<void> _buildTransitionPage({required Widget child, required LocalKey? key}) {
+  final duration = getIt<SettingsManager>().get(Settings.animationDuration);
+
+  if (duration == 0) return NoTransitionPage(key: key, child: child);
+
   return CustomTransitionPage<void>(
     key: key,
     child: child,
@@ -81,7 +87,7 @@ Page<void> _buildTransitionPage({required Widget child, required LocalKey? key})
         ),
       );
     },
-    transitionDuration: const Duration(milliseconds: 300),
+    transitionDuration: Duration(milliseconds: duration),
   );
 }
 
