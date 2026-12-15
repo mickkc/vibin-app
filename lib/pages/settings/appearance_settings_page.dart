@@ -145,6 +145,7 @@ class AppearanceSettingsPage extends StatelessWidget {
           min: 0,
           max: 1000,
           step: 50,
+          valueLabel: (v) => "$v ms",
         ),
 
         const Divider(),

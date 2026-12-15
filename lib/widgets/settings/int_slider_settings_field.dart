@@ -12,6 +12,7 @@ class IntSliderSettingsInputField extends StatefulWidget {
   final int min;
   final int max;
   final int? step;
+  final String Function(int)? valueLabel;
 
   const IntSliderSettingsInputField({
     super.key,
@@ -21,7 +22,8 @@ class IntSliderSettingsInputField extends StatefulWidget {
     this.icon,
     this.min = 0,
     this.max = 100,
-    this.step
+    this.step,
+    this.valueLabel
   });
 
   @override
@@ -55,7 +57,7 @@ class _IntSliderSettingsInputFieldState extends State<IntSliderSettingsInputFiel
         max: widget.max.roundToDouble(),
         divisions: widget.step == null ? null : ((widget.max - widget.min) / widget.step!).toInt(),
         showValueIndicator: ShowValueIndicator.onDrag,
-        label: "$_value ms",
+        label: widget.valueLabel == null ? null : widget.valueLabel!(_value),
       )
     );
   }
