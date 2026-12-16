@@ -140,8 +140,7 @@ class AppearanceSettingsPage extends StatelessWidget {
         IntSliderSettingsInputField(
           settingsKey: Settings.animationDuration,
           icon: Icons.animation,
-          label: lm.settings_app_page_animation_duration_title,
-          description: lm.settings_app_page_animation_duration_description,
+          label: lm.settings_app_animation_duration_title,
           min: 0,
           max: 1000,
           step: 50,

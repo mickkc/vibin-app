@@ -433,8 +433,7 @@
   "settings_app_lyrics_design_dynamic_dark": "Dynamic (Dark)",
   "settings_app_lyrics_design_dynamic_light": "Dynamic (Light)",
 
-  "settings_app_page_animation_duration_title": "Animation duration",
-  "settings_app_page_animation_duration_description": "App must be restarted to apply this setting.",
+  "settings_app_animation_duration_title": "Animation duration",
 
 
   "settings_app_accent_color_title": "Accent Color",
