@@ -405,7 +405,7 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
     final item = getCurrentMediaItem();
     if (item == null) return;
 
-    if (item.extras!["transcode"] == false) {
+    if (item.extras != null && item.extras!["transcode"] == false) {
       await audioPlayer.seek(position);
       return;
     }
