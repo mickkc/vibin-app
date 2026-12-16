@@ -403,6 +403,13 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
     if (trackId == null || streamable == null) return;
 
     final item = getCurrentMediaItem();
+    if (item == null) return;
+
+    if (item.extras != null && item.extras!["transcode"] == false) {
+      await audioPlayer.seek(position);
+      return;
+    }
+
     final source = AudioSource.uri(
       _getStreamUrl(trackId, streamable, position: position),
       tag: item,
@@ -1336,6 +1343,7 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
         'trackSignature': streamable.streamSignature,
         'trackExpiration': streamable.streamExpiration,
         'volumeOffset': streamable.volumeOffset,
+        'transcode': _settingsManager.get(Settings.enableTranscoding)
       }
     );
   }
@@ -1375,8 +1383,10 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
             "?sig=${streamable.streamSignature}"
             "&exp=${streamable.streamExpiration}");
 
+    final transcode = _settingsManager.get(Settings.enableTranscoding);
+
     // Apply transcoding settings (if enabled)
-    if (_settingsManager.get(Settings.enableTranscoding)) {
+    if (transcode) {
       baseUrl += "&format=${_settingsManager.get(Settings.preferredStreamingFormat).value}&bitrate=${_settingsManager.get(Settings.preferredStreamingBitrate)}";
     }
     else {
@@ -1388,7 +1398,7 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
       baseUrl += "&_cb=${DateTime.now().millisecondsSinceEpoch}";
     }
 
-    if (position > Duration.zero) {
+    if (transcode && position > Duration.zero) {
       baseUrl += "&start=${position.inSeconds}";
     }
 
