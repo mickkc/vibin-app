@@ -10,15 +10,18 @@ class HeroIdGenerator {
   }
 
   static String? getHeroIdFromParameters(BuildContext context, { String? suffix }) {
-    final params = GoRouterState.of(context).extra;
+    final router = GoRouter.maybeOf(context);
+    if (router != null) {
+      final params = router.state.extra;
 
-    if (params is Map) {
-      final param = params["heroId"];
-      if (param == null) return null;
-      if (suffix == null) return param;
-      return "$param-$suffix";
+      if (params is Map) {
+        final param = params["heroId"];
+        if (param == null) return null;
+        if (suffix == null) return param;
+        return "$param-$suffix";
+      }
+      else return null;
     }
     else return null;
-
   }
 }
