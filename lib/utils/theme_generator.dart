@@ -72,6 +72,9 @@ class ThemeGenerator {
           foregroundColor: primaryColor,
         ),
       ),
+      splashColor: blendColors(spec.highestSurfaceColor, spec.secondaryColor, 0.25),
+      highlightColor: blendColors(spec.highestSurfaceColor, spec.secondaryColor, 0.5),
+      hoverColor: blendColors(spec.highestSurfaceColor, spec.secondaryColor, 0.125),
       textButtonTheme: TextButtonThemeData(
         variant: StyleVariant.material3Expressive,
         style: TextButton.styleFrom(
