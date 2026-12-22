@@ -34,7 +34,7 @@ class SimilarTracksSection extends StatelessWidget {
         FutureContent(
           future: _tracks,
           height: 205,
-          mockData: () { return getMockedMinimalTrackList(20); },
+          mockData: () => getMockedMinimalTrackList(20),
           hasData: (tracks) => tracks.isNotEmpty,
           builder: (context, tracks) {
             return EntityCardRow(

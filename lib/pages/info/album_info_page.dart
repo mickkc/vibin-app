@@ -97,7 +97,7 @@ class AlbumInfoPage extends StatelessWidget {
       children: [
         FutureContent(
           future: _albumFuture,
-          mockData: () { return getMockedAlbumData(); },
+          mockData: () => getMockedAlbumData(),
           builder: (context, data) {
             return LayoutBuilder(
               builder: (context, constraints) {
@@ -143,7 +143,7 @@ class AlbumInfoPage extends StatelessWidget {
         ),
         FutureContent(
           future: _albumFuture,
-          mockData: () { return getMockedAlbumData(); },
+          mockData: () => getMockedAlbumData(),
           builder: (context, data) {
             return TrackList(
               tracks: data.tracks,

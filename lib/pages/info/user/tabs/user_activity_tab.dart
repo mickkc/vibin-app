@@ -26,7 +26,7 @@ class UserActivityTab extends StatelessWidget {
     return SingleChildScrollView(
       child: FutureContent(
         future: _activityFuture,
-        mockData: () { return getMockedUserActivity(); },
+        mockData: () => getMockedUserActivity(),
         hasData: (a) => a.recentTracks.isNotEmpty || a.topTracks.isNotEmpty || a.topArtists.isNotEmpty,
         errorWidget: Column(
           spacing: 16,

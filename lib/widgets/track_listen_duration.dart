@@ -18,7 +18,7 @@ class TrackListenDuration extends StatelessWidget {
   Widget build(BuildContext context) {
     return FutureContent(
       future: durationFuture,
-      mockData: () { return ListenDuration(duration: 123); },
+      mockData: () => ListenDuration(duration: 123),
       builder: (context, duration) {
         return IconText(
           icon: Icons.timer,

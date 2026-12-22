@@ -108,7 +108,7 @@ class FavoriteSection extends StatelessWidget {
           height: 205,
           hasData: (f) => getFavoriteList(f).isNotEmpty,
           emptyWidget: _emptyWidget(context),
-          mockData: () { return getMockedFavorites(); },
+          mockData: () => getMockedFavorites(),
           builder: (context, favorites) {
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,

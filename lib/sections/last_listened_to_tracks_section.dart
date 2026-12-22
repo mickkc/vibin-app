@@ -25,7 +25,7 @@ class LastListenedToSection extends StatelessWidget {
           height: 205,
           future: future,
           hasData: (d) => d.isNotEmpty,
-          mockData: () { return getMockedNonTrackListenList(10); },
+          mockData: () => getMockedNonTrackListenList(10),
           builder: (context, items) {
             return NonTrackEntityCardRow(entities: items);
           }

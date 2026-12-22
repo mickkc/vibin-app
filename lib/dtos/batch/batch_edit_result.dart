@@ -20,7 +20,7 @@ class BatchEditResult {
       affectedTracks: json['affectedTracks'],
       affectedFields: json['affecteddFields'],
       changes: (json['changes'] as List<dynamic>)
-          .map((change) { return BatchEditResultChange.fromJson(change); })
+          .map((change) => BatchEditResultChange.fromJson(change))
           .toList(),
       didWriteToDatabase: json['didWriteToDatabase'],
       error: json['error']

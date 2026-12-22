@@ -55,7 +55,7 @@ class TrackInfoView extends StatelessWidget {
 
     return FutureContent(
       future: _trackFuture,
-      mockData: () { return getMockedTrack(); },
+      mockData: () => getMockedTrack(),
       builder: (context, track) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

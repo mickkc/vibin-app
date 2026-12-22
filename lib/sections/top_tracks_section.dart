@@ -28,7 +28,7 @@ class TopTracksSection extends StatelessWidget {
         FutureContent(
           future: tracks,
           height: 205,
-          mockData: () { return getMockedMinimalTrackList(20); },
+          mockData: () => getMockedMinimalTrackList(20),
           builder: (context, tracks) {
             return EntityCardRow(
               entities: tracks,

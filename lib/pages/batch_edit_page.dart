@@ -55,15 +55,15 @@ class _BatchEditPageState extends State<BatchEditPage> {
   void _fillActionMap() {
     if (_actionMap.isNotEmpty) return;
     _actionMap = {
-      _lm.batch_edit_actions_change_album: () { return ChangeAlbumAction(); },
-      _lm.batch_edit_actions_add_to_playlist: () { return PlaylistAction(false); },
-      _lm.batch_edit_actions_remove_from_playlist: () { return PlaylistAction(true); },
-      _lm.batch_edit_actions_add_tags: () { return TagsAction(false); },
-      _lm.batch_edit_actions_remove_tags: () { return TagsAction(true); },
-      _lm.batch_edit_actions_change_title: () { return RegexReplaceAction("TITLE", _lm.batch_edit_actions_change_title); },
-      _lm.batch_edit_actions_change_comment: () { return RegexReplaceAction("CHANGE_COMMENT", _lm.batch_edit_actions_change_comment); },
-      _lm.batch_edit_actions_remove_listen_duration: () { return ResetListeningDurationAction(); },
-      _lm.batch_edit_actions_regenerate_file_metadata: () { return RegenerateFileMetadataAction(); },
+      _lm.batch_edit_actions_change_album: () => ChangeAlbumAction(),
+      _lm.batch_edit_actions_add_to_playlist: () => PlaylistAction(false),
+      _lm.batch_edit_actions_remove_from_playlist: () => PlaylistAction(true),
+      _lm.batch_edit_actions_add_tags: () => TagsAction(false),
+      _lm.batch_edit_actions_remove_tags: () => TagsAction(true),
+      _lm.batch_edit_actions_change_title: () => RegexReplaceAction("TITLE", _lm.batch_edit_actions_change_title),
+      _lm.batch_edit_actions_change_comment: () => RegexReplaceAction("CHANGE_COMMENT", _lm.batch_edit_actions_change_comment),
+      _lm.batch_edit_actions_remove_listen_duration: () => ResetListeningDurationAction(),
+      _lm.batch_edit_actions_regenerate_file_metadata: () => RegenerateFileMetadataAction(),
     };
   }
 

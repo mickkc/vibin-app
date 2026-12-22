@@ -20,7 +20,7 @@ class UserPlaylistsTab extends StatelessWidget {
     return SingleChildScrollView(
       child: FutureContent(
         future: playlistsFuture,
-        mockData: () { return getMockedPlaylistList(10); },
+        mockData: () => getMockedPlaylistList(10),
         hasData: (d) => d.isNotEmpty,
         builder: (context, playlists) {
           return EntityCardGrid(

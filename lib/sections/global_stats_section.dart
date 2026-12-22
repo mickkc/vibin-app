@@ -52,7 +52,7 @@ class GlobalStatsSection extends StatelessWidget {
         ),
         FutureContent(
           future: statsFuture,
-          mockData: () { return getMockedGlobalStats(); },
+          mockData: () => getMockedGlobalStats(),
           builder: (context, stats) {
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,

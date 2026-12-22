@@ -23,7 +23,7 @@ class UserUploadsTab extends StatelessWidget {
     return FutureContent(
       future: uploadsFuture,
       hasData: (u) => u.isNotEmpty,
-      mockData: () { return getMockedMinimalTrackList(10); },
+      mockData: () => getMockedMinimalTrackList(10),
       builder: (context, tracks) {
         return SingleChildScrollView(
           scrollDirection: Axis.vertical,

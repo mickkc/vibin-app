@@ -29,7 +29,7 @@ class MostListenedToArtistsSection extends StatelessWidget {
           height: 205,
           future: artists,
           hasData: (d) => d.isNotEmpty,
-          mockData: () { return getMockedArtistList(10); },
+          mockData: () => getMockedArtistList(10),
           builder: (context, artists) {
             return EntityCardRow(
               entities: artists,

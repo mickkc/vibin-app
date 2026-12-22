@@ -174,7 +174,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
             sliver: SliverToBoxAdapter(
               child: FutureContent(
                 future: _playlistDataFuture,
-                mockData: () { return getMockedPlaylistData(); },
+                mockData: () => getMockedPlaylistData(),
                 builder: (context, data) {
                   return PlaylistActionBar(
                     playlistData: data,
@@ -192,7 +192,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
 
           SliverFutureContent(
             future: _playlistDataFuture,
-            mockData: () { return getMockedPlaylistData(); },
+            mockData: () => getMockedPlaylistData(),
             builder: (context, data) {
               return PlaylistTrackList(
                 tracks: data.tracks,
@@ -218,7 +218,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
           SliverToBoxAdapter(
             child: FutureContent(
               future: _playlistDataFuture,
-              mockData: () { return getMockedPlaylistData(); },
+              mockData: () => getMockedPlaylistData(),
               builder: (context, data) {
                 return DateFooter(
                   createdAt: data.playlist.createdAt,

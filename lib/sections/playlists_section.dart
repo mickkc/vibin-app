@@ -29,7 +29,7 @@ class PlaylistsSection extends StatelessWidget {
           future: playlistFuture,
           height: 205,
           hasData: (data) => data.isNotEmpty,
-          mockData: () { return getMockedPlaylistList(20); },
+          mockData: () => getMockedPlaylistList(20),
           builder: (context, playlists) {
             return EntityCardRow(entities: playlists, type: EntityCardType.playlist);
           }

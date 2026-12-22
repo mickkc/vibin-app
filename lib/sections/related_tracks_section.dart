@@ -74,7 +74,7 @@ class _RelatedTracksSectionState extends State<RelatedTracksSection> {
         ),
         FutureContent(
           future: _relatedTracksFuture,
-          mockData: () { return getMockedRelatedTrackList(5); },
+          mockData: () => getMockedRelatedTrackList(5),
           builder: (context, relatedTracks) {
 
             if (relatedTracks.isEmpty) {

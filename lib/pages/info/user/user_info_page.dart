@@ -89,7 +89,7 @@ class _UserInfoPageState extends State<UserInfoPage> with SingleTickerProviderSt
         children: [
           FutureContent(
             future: _userFuture,
-            mockData: () { return getMockedUser(); },
+            mockData: () => getMockedUser(),
             builder: (context, user) {
               return Row(
                 spacing: 16,
@@ -169,7 +169,7 @@ class _UserInfoPageState extends State<UserInfoPage> with SingleTickerProviderSt
               children: [
                 FutureContent(
                   future: _userFuture,
-                  mockData: () { return getMockedUser(); },
+                  mockData: () => getMockedUser(),
                   builder: (context, user) {
                     return UserInfoTab(user: user);
                   }

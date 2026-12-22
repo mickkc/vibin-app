@@ -26,7 +26,7 @@ class PopularItemsSection extends StatelessWidget {
         FutureContent(
           height: 205,
           future: future,
-          mockData: () { return getMockedNonTrackListenList(20); },
+          mockData: () => getMockedNonTrackListenList(20),
           hasData: (d) => d.isNotEmpty,
           builder: (context, items) {
             return NonTrackEntityCardRow(entities: items);

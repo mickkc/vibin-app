@@ -94,7 +94,7 @@ class _TagOverviewPageState extends State<TagOverviewPage> {
           child: FutureContent(
             future: _tagsFuture,
             hasData: (d) => d.isNotEmpty,
-            mockData: () { return getMockedTagList(50); },
+            mockData: () => getMockedTagList(50),
             builder: (context, tags) {
               return Wrap(
                 spacing: 8,
