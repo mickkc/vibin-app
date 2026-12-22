@@ -34,7 +34,7 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
 
   String? _currentProvider;
 
-  Future<bool> loadContent(LyricsMetadata metadata) async {
+  Future<bool> _loadContent(LyricsMetadata metadata) async {
     if (metadata.content != null) return true;
     if (metadata.id == null) return false;
     if (_currentProvider == null) return false;
@@ -77,6 +77,21 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
     return fields.join(", ");
   }
 
+  void _applyLyrics(LyricsMetadata item, Function(LyricsMetadata) done) async {
+    if (item.content != null) {
+      done(item);
+      return;
+    }
+
+    if (await _loadContent(item)) {
+      done(item);
+      return;
+    }
+
+    logger.error(_lm.edit_track_lyrics_fetching_error);
+    return;
+  }
+
   @override
   Widget build(BuildContext context) {
 
@@ -92,10 +107,10 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
         return ListTile(
           title: Text(item.title),
           subtitle: Text(_buildSubtitle(item)),
-          onTap: () => onTap(item),
+          onTap: () => _applyLyrics(item, onTap),
           trailing: IconButton(
             onPressed: () async {
-              if (await loadContent(item) && context.mounted) {
+              if (await _loadContent(item) && context.mounted) {
                 Dialogs.showMessageDialog(context, _lm.edit_track_lyrics, item.content!);
               }
             },
