@@ -78,12 +78,7 @@ class _SearchLyricsDialogState extends State<SearchLyricsDialog> {
   }
 
   void _applyLyrics(LyricsMetadata item, Function(LyricsMetadata) done) async {
-    if (item.content != null) {
-      done(item);
-      return;
-    }
-
-    if (await _loadContent(item)) {
+    if (item.content != null || await _loadContent(item)) {
       done(item);
       return;
     }
