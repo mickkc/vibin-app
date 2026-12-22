@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/mock/mock_tracks.dart';
 import 'package:vibin_app/sections/section_header.dart';
 import 'package:vibin_app/widgets/entity_card.dart';
@@ -28,7 +28,7 @@ class TopTracksSection extends StatelessWidget {
         FutureContent(
           future: tracks,
           height: 205,
-          mockData: () { return getMockedMinimalTrackList(20); },
+          mockData: () => getMockedMinimalTrackList(20),
           builder: (context, tracks) {
             return EntityCardRow(
               entities: tracks,

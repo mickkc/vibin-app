@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/auth/auth_state.dart';
 import 'package:vibin_app/dtos/permission_type.dart';
@@ -89,7 +89,7 @@ class _UserInfoPageState extends State<UserInfoPage> with SingleTickerProviderSt
         children: [
           FutureContent(
             future: _userFuture,
-            mockData: () { return getMockedUser(); },
+            mockData: () => getMockedUser(),
             builder: (context, user) {
               return Row(
                 spacing: 16,
@@ -169,7 +169,7 @@ class _UserInfoPageState extends State<UserInfoPage> with SingleTickerProviderSt
               children: [
                 FutureContent(
                   future: _userFuture,
-                  mockData: () { return getMockedUser(); },
+                  mockData: () => getMockedUser(),
                   builder: (context, user) {
                     return UserInfoTab(user: user);
                   }

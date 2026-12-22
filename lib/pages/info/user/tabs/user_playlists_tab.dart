@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/main.dart';
 import 'package:vibin_app/mock/mock_playlists.dart';
@@ -20,7 +20,7 @@ class UserPlaylistsTab extends StatelessWidget {
     return SingleChildScrollView(
       child: FutureContent(
         future: playlistsFuture,
-        mockData: () { return getMockedPlaylistList(10); },
+        mockData: () => getMockedPlaylistList(10),
         hasData: (d) => d.isNotEmpty,
         builder: (context, playlists) {
           return EntityCardGrid(

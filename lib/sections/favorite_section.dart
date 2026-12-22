@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:vibin_app/dtos/favorites.dart';
 import 'package:vibin_app/mock/mock_misc.dart';
@@ -108,7 +108,7 @@ class FavoriteSection extends StatelessWidget {
           height: 205,
           hasData: (f) => getFavoriteList(f).isNotEmpty,
           emptyWidget: _emptyWidget(context),
-          mockData: () { return getMockedFavorites(); },
+          mockData: () => getMockedFavorites(),
           builder: (context, favorites) {
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,

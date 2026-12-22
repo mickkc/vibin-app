@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:vibin_app/api/api_manager.dart';
@@ -31,12 +31,12 @@ class RecommendedStartSection extends StatelessWidget {
               maxLines: 3,
             );
           },
-          mockData: () { return BoneMock.title; },
+          mockData: () => BoneMock.title,
         ),
         FutureContent(
           future: recommended,
           hasData: (d) => d.isNotEmpty,
-          mockData: () { return getMockedNonTrackListenList(8); },
+          mockData: () => getMockedNonTrackListenList(8),
           builder: (context, items) {
             final cols = (MediaQuery.sizeOf(context).width / 300.0).ceil().clamp(1, 4);
             return SizedBox(

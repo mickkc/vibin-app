@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dialogs/tag_edit_dialog.dart';
 import 'package:vibin_app/dtos/tags/tag.dart';
 import 'package:vibin_app/l10n/app_localizations.dart';
@@ -94,7 +94,7 @@ class _TagOverviewPageState extends State<TagOverviewPage> {
           child: FutureContent(
             future: _tagsFuture,
             hasData: (d) => d.isNotEmpty,
-            mockData: () { return getMockedTagList(50); },
+            mockData: () => getMockedTagList(50),
             builder: (context, tags) {
               return Wrap(
                 spacing: 8,

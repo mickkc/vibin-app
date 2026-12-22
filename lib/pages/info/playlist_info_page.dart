@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vibin_app/dtos/permission_type.dart';
 import 'package:vibin_app/dtos/playlist/playlist_data.dart';
@@ -174,7 +174,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
             sliver: SliverToBoxAdapter(
               child: FutureContent(
                 future: _playlistDataFuture,
-                mockData: () { return getMockedPlaylistData(); },
+                mockData: () => getMockedPlaylistData(),
                 builder: (context, data) {
                   return PlaylistActionBar(
                     playlistData: data,
@@ -192,7 +192,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
 
           SliverFutureContent(
             future: _playlistDataFuture,
-            mockData: () { return getMockedPlaylistData(); },
+            mockData: () => getMockedPlaylistData(),
             builder: (context, data) {
               return PlaylistTrackList(
                 tracks: data.tracks,
@@ -218,7 +218,7 @@ class _PlaylistInfoPageState extends State<PlaylistInfoPage> {
           SliverToBoxAdapter(
             child: FutureContent(
               future: _playlistDataFuture,
-              mockData: () { return getMockedPlaylistData(); },
+              mockData: () => getMockedPlaylistData(),
               builder: (context, data) {
                 return DateFooter(
                   createdAt: data.playlist.createdAt,

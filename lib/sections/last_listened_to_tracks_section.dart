@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/l10n/app_localizations.dart';
 import 'package:vibin_app/main.dart';
@@ -25,7 +25,7 @@ class LastListenedToSection extends StatelessWidget {
           height: 205,
           future: future,
           hasData: (d) => d.isNotEmpty,
-          mockData: () { return getMockedNonTrackListenList(10); },
+          mockData: () => getMockedNonTrackListenList(10),
           builder: (context, items) {
             return NonTrackEntityCardRow(entities: items);
           }

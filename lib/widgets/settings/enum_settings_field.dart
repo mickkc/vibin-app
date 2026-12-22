@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/settings/settings_key.dart';
 import 'package:vibin_app/widgets/row_small_column.dart';
 import 'package:vibin_app/widgets/settings/base_setting_widget.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/pages/column_page.dart';
 import 'package:vibin_app/sections/related_tracks_section.dart';
 import 'package:vibin_app/sections/similar_tracks_section.dart';

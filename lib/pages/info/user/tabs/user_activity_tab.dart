@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:vibin_app/mock/mock_misc.dart';
 import 'package:vibin_app/sections/section_header.dart';
@@ -26,7 +26,7 @@ class UserActivityTab extends StatelessWidget {
     return SingleChildScrollView(
       child: FutureContent(
         future: _activityFuture,
-        mockData: () { return getMockedUserActivity(); },
+        mockData: () => getMockedUserActivity(),
         hasData: (a) => a.recentTracks.isNotEmpty || a.topTracks.isNotEmpty || a.topArtists.isNotEmpty,
         errorWidget: Column(
           spacing: 16,

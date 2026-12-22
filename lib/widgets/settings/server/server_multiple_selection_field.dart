@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dtos/settings/setting.dart';
 
 import '../../../api/api_manager.dart';

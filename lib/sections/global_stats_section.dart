@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/extensions.dart';
 import 'package:vibin_app/mock/mock_misc.dart';
 import 'package:vibin_app/sections/section_header.dart';
@@ -52,7 +52,7 @@ class GlobalStatsSection extends StatelessWidget {
         ),
         FutureContent(
           future: statsFuture,
-          mockData: () { return getMockedGlobalStats(); },
+          mockData: () => getMockedGlobalStats(),
           builder: (context, stats) {
             return SingleChildScrollView(
               scrollDirection: Axis.horizontal,

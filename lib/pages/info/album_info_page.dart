@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/dtos/album/album_data.dart';
@@ -97,7 +97,7 @@ class AlbumInfoPage extends StatelessWidget {
       children: [
         FutureContent(
           future: _albumFuture,
-          mockData: () { return getMockedAlbumData(); },
+          mockData: () => getMockedAlbumData(),
           builder: (context, data) {
             return LayoutBuilder(
               builder: (context, constraints) {
@@ -143,7 +143,7 @@ class AlbumInfoPage extends StatelessWidget {
         ),
         FutureContent(
           future: _albumFuture,
-          mockData: () { return getMockedAlbumData(); },
+          mockData: () => getMockedAlbumData(),
           builder: (context, data) {
             return TrackList(
               tracks: data.tracks,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/mock/mock_playlists.dart';
 import 'package:vibin_app/sections/section_header.dart';
 import 'package:vibin_app/widgets/entity_card.dart';
@@ -29,7 +29,7 @@ class PlaylistsSection extends StatelessWidget {
           future: playlistFuture,
           height: 205,
           hasData: (data) => data.isNotEmpty,
-          mockData: () { return getMockedPlaylistList(20); },
+          mockData: () => getMockedPlaylistList(20),
           builder: (context, playlists) {
             return EntityCardRow(entities: playlists, type: EntityCardType.playlist);
           }

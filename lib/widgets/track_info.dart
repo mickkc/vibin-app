@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vibin_app/auth/auth_state.dart';
 import 'package:vibin_app/dtos/permission_type.dart';
@@ -55,7 +55,7 @@ class TrackInfoView extends StatelessWidget {
 
     return FutureContent(
       future: _trackFuture,
-      mockData: () { return getMockedTrack(); },
+      mockData: () => getMockedTrack(),
       builder: (context, track) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,

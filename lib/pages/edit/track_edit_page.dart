@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/dialogs/album_picker.dart';
 import 'package:vibin_app/dialogs/artist_picker.dart';
