@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dtos/settings/setting.dart';
 import 'package:vibin_app/widgets/settings/settings_title.dart';
 

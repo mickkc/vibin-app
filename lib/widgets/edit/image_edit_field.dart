@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/main.dart';
 import 'package:vibin_app/widgets/colored_icon_button.dart';
 import 'package:vibin_app/widgets/network_image.dart';

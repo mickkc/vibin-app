@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
 import 'package:vibin_app/dtos/listen_duration.dart';
 import 'package:vibin_app/extensions.dart';
@@ -7,7 +7,7 @@ import 'package:vibin_app/widgets/future_content.dart';
 import 'package:vibin_app/widgets/icon_text.dart';
 
 class TrackListenDuration extends StatelessWidget {
-  int trackId;
+  final int trackId;
 
   TrackListenDuration(this.trackId, {super.key});
 

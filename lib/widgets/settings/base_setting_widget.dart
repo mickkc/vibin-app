@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/widgets/row_small_column.dart';
 
 class BaseSettingWidget extends StatelessWidget {

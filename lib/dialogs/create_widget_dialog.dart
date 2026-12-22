@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dtos/widgets/create_widget.dart';
 import 'package:vibin_app/dtos/widgets/shared_widget.dart';
 import 'package:vibin_app/dtos/widgets/widget_type.dart';

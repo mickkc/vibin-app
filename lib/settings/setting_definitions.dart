@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dialogs/lyrics_dialog.dart';
 import 'package:vibin_app/discord/discord.dart';
 import 'package:vibin_app/dtos/stream_format.dart';

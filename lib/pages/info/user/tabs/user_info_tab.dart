@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/dtos/user/user.dart';
 import 'package:vibin_app/pages/info/user/favorites_section.dart';
 import 'package:vibin_app/pages/info/user/user_info_view.dart';

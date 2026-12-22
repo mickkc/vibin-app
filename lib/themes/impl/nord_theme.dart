@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/themes/base_color_scheme_provider.dart';
 import 'package:vibin_app/utils/theme_generator.dart';
 

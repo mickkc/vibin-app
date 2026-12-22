@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/utils/image_utils.dart';
 import 'package:vibin_app/widgets/tracklist/track_list_action_view.dart';
 import 'package:vibin_app/widgets/tracklist/track_list_album_view.dart';

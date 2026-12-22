@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../base_color_scheme_provider.dart';
@@ -42,7 +42,22 @@ class Material3Theme extends BaseColorSchemeProvider {
       ),
       useMaterial3: true,
       fontFamily: TextThemes.defaultFontFamily,
-      textTheme: TextThemes.defaultTextTheme
+      textTheme: TextThemes.defaultTextTheme,
+      textButtonTheme: const TextButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      filledButtonTheme: const FilledButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      elevatedButtonTheme: const ElevatedButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
     );
   }
 }

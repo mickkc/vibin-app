@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../themes/text_theme.dart';
 
@@ -66,12 +66,14 @@ class ThemeGenerator {
         color: spec.highestSurfaceColor,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
+        variant: StyleVariant.material3Expressive,
         style: ElevatedButton.styleFrom(
           backgroundColor: spec.lowestSurfaceColor,
           foregroundColor: primaryColor,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
+        variant: StyleVariant.material3Expressive,
         style: TextButton.styleFrom(
           foregroundColor: spec.foregroundColor,
         ),
@@ -90,6 +92,15 @@ class ThemeGenerator {
       ),
       iconTheme: IconThemeData(
         color: spec.foregroundColor,
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      filledButtonTheme: const FilledButtonThemeData(
+        variant: StyleVariant.material3Expressive,
+      ),
+      outlinedButtonTheme: const OutlinedButtonThemeData(
+        variant: StyleVariant.material3Expressive,
       ),
       fontFamily: TextThemes.defaultFontFamily,
       textTheme: TextThemes.defaultTextTheme,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/audio/audio_manager.dart';
 import 'package:vibin_app/audio/media_item_parser.dart';
 import 'package:vibin_app/dtos/track/base_track.dart';

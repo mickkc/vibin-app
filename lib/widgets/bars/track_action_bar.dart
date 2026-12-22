@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:vibin_app/audio/audio_type.dart';
 import 'package:vibin_app/auth/auth_state.dart';
