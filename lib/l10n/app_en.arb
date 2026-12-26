@@ -304,6 +304,9 @@
   "sort_tracks_last_listened_to": "Last listened to",
   "sort_tracks_random": "Random",
 
+  "pagination_page": "Page {page}",
+  "pagination_select_page": "Select page:",
+
   "edit_related_tracks_title": "Edit Related Tracks",
   "edit_related_tracks_remove": "Remove",
   "edit_related_tracks_add": "Add Related Track",
