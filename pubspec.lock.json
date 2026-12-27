@@ -512,6 +512,16 @@
       "source": "sdk",
       "version": "0.0.0"
     },
+    "flutter_m3shapes_extended": {
+      "dependency": "direct main",
+      "description": {
+        "name": "flutter_m3shapes_extended",
+        "sha256": "585194f12fb7f4bb705228d11f39e8f157edadb5b2d906e0ed502817403270fc",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "2.0.0"
+    },
     "flutter_secure_storage": {
       "dependency": "direct main",
       "description": {
@@ -895,14 +905,14 @@
       "version": "0.13.0"
     },
     "material_ui": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "material_ui",
-        "sha256": "a30f5d0625b6b83770f53ca3f7aafd6fd9d147cb3853f54a70668541046fe5d6",
+        "sha256": "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "1.10.0"
+      "version": "1.14.0"
     },
     "media_kit": {
       "dependency": "transitive",
@@ -1043,6 +1053,16 @@
       },
       "source": "hosted",
       "version": "1.9.1"
+    },
+    "path_drawing": {
+      "dependency": "transitive",
+      "description": {
+        "name": "path_drawing",
+        "sha256": "bbb1934c0cbb03091af082a6389ca2080345291ef07a5fa6d6e078ba8682f977",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "1.0.1"
     },
     "path_parsing": {
       "dependency": "transitive",
