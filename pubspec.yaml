@@ -73,6 +73,7 @@ dependencies:
   device_info_plus: ^13.3.0
 
   material_ui: 1.14.0
+  flutter_m3shapes_extended: ^2.0.0
 dependency_overrides:
   analyzer: ^14.7.0
 
