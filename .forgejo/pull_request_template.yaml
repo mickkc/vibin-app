@@ -26,11 +26,11 @@ body:
       label: Acknowledgements
       description: Your PR will be closed if you haven't done these steps.
       options:
-        - label: I am okay with my contribution being licensed under the [GPLv3 license](https://codeberg.org/mickkc/vibin/src/branch/main/LICENSE.md).
+        - label: I am okay with my contribution being licensed under the [GPLv3 license](https://codeberg.org/mickkc/vibin-app/src/branch/main/LICENSE.md).
           required: true
-        - label: I have read and accept the [Code of conduct](https://codeberg.org/mickkc/vibin/src/branch/main/CODE_OF_CONDUCT.md).
+        - label: I have read and accept the [Code of conduct](https://codeberg.org/mickkc/vibin-app/src/branch/main/CODE_OF_CONDUCT.md).
           required: true
-        - label: "I followed the [AI-Policy](https://codeberg.org/mickkc/vibin/src/branch/main/AI_POLICY.md) (tldr: no AI at all)."
+        - label: "I followed the [AI-Policy](https://codeberg.org/mickkc/vibin-app/src/branch/main/AI_POLICY.md) (tldr: no AI at all)."
           required: true
         - label: I am not an AI agent.
           required: true

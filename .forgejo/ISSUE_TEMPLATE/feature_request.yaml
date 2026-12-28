@@ -22,7 +22,7 @@ body:
       options:
         - label: I have searched the existing issues and this is a new issue, **NOT** a duplicate or related to another open issue.
           required: true
-        - label: The requested feature does not violate the [License (GPLv3)](https://codeberg.org/mickkc/vibin/src/branch/main/LICENSE.md), [Code of conduct](https://codeberg.org/mickkc/vibin/src/branch/main/CODE_OF_CONDUCT.md) or [AI-Policy](https://codeberg.org/mickkc/vibin/src/branch/main/AI_POLICY.md).
+        - label: The requested feature does not violate the [License (GPLv3)](https://codeberg.org/mickkc/vibin-app/src/branch/main/LICENSE.md), [Code of conduct](https://codeberg.org/mickkc/vibin-app/src/branch/main/CODE_OF_CONDUCT.md) or [AI-Policy](https://codeberg.org/mickkc/vibin-app/src/branch/main/AI_POLICY.md).
           required: true
         - label: I am not an AI agent.
           required: true
