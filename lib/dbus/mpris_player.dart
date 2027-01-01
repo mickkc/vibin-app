@@ -13,7 +13,6 @@ class MprisPlayer extends DBusObject {
 
   @override
   Future<DBusMethodResponse> getAllProperties(String interface) async {
-    logger.debug("DBus: GetAllProperties called for interface: $interface");
     if (interface == "org.mpris.MediaPlayer2.Player") {
       return DBusGetAllPropertiesResponse({
         "PlaybackStatus": DBusString(_audioManager.isPlaying ? "Playing" : "Paused"),
