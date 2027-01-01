@@ -1365,14 +1365,21 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
       }
     }
 
-    // TODO: Check if coverChecksum is null or expired, and return a default image URI if so.
-
-    return Uri.parse(
+    if (streamable.coverChecksum == null) {
+      return Uri.parse(
         UrlUtils.getUrl(
-            "api/images/by-checksum/${streamable.coverChecksum}"
-            "?sig=${streamable.coverSignature}"
-            "&exp=${streamable.coverExpiration}"
-            "&quality=${_settingsManager.get(Settings.metadataImageSize).pixelSize}"));
+          "api/images/default"
+          "?type=track"
+          "&quality=64")); 
+    } else {
+      return Uri.parse(
+        UrlUtils.getUrl(
+          "api/images/by-checksum/${streamable.coverChecksum}"
+          "?sig=${streamable.coverSignature}"
+          "&exp=${streamable.coverExpiration}"
+          "&quality=${_settingsManager.get(Settings.metadataImageSize).pixelSize}")); 
+    }
+
   }
 
   /// Constructs the stream URL for the specified track ID and media token.
