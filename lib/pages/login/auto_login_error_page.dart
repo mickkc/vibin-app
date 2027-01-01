@@ -73,8 +73,8 @@ class _AutoLoginErrorPageState extends State<AutoLoginErrorPage> {
     final info = getErrorInfo(context, _autoLoginResult?.error);
 
     return Center(
-      child: SizedBox(
-        width: 500,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: 500),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
