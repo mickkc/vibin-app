@@ -27,15 +27,19 @@ extension HexColor on Color {
 
 String formatDurationMs(int milliseconds) {
   final totalSeconds = (milliseconds / 1000).floor();
-  final minutes = (totalSeconds / 60).floor();
-  final remainingSeconds = totalSeconds % 60;
-  return '$minutes:${remainingSeconds.toString().padLeft(2, '0')}';
+  return formatDuration(totalSeconds);  
 }
 
 String formatDuration(int seconds) {
   final minutes = (seconds / 60).floor();
+  final hours = (minutes / 60).floor();
   final remainingSeconds = seconds % 60;
-  return '$minutes:${remainingSeconds.toString().padLeft(2, '0')}';
+  final remainingMinutes = minutes % 60;
+  final time = 
+    '${hours > 0 ? "$hours:" : ""}'
+    '${remainingMinutes.toString().padLeft(hours > 0 ? 2 : 0, '0')}:'
+    '${remainingSeconds.toString().padLeft(2, '0')}';
+  return time;
 }
 
 String randomString(int length) {
