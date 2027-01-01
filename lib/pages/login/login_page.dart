@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:vibin_app/api/api_manager.dart';
+import 'package:vibin_app/api/exceptions/error_info.dart';
 import 'package:vibin_app/auth/auth_state.dart';
 import 'package:vibin_app/dtos/login_result.dart';
 import 'package:vibin_app/extensions.dart';
@@ -9,7 +10,6 @@ import 'package:vibin_app/main.dart';
 import 'package:vibin_app/utils/dialogs.dart';
 import 'package:vibin_app/utils/error_handler.dart';
 
-import '../../api/exceptions/version_mismatch_exception.dart';
 import '../../l10n/app_localizations.dart';
 
 class LoginPage extends StatefulWidget {
@@ -121,12 +121,9 @@ class _LoginPageState extends State<LoginPage> {
           return false;
         }
 
-        if (e is VersionMismatchException) {
-          ErrorHandler.showErrorDialog(context, _lm.login_connection_version_mismatch(e.appVersion, e.serverVersion));
-        }
-        else {
-          ErrorHandler.showErrorDialog(context, _lm.login_connection_error, error: e, stackTrace: st);
-        }
+        final info = getErrorInfo(context, e);
+        ErrorHandler.showErrorDialog(context, info.description, error: e, stackTrace: st, title: info.message, icon: info.icon);
+
         setState(() {
           _checkState = _ServerUrlCheckState.failed;
         });

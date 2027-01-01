@@ -8,7 +8,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:vibin_app/l10n/app_localizations.dart';
 
 class ErrorHandler {
-  static Future<void> showErrorDialog(BuildContext context, String errorMessage, {Object? error, StackTrace? stackTrace, bool showDetails = false}) async {
+  static Future<void> showErrorDialog(BuildContext context, String errorMessage, {Object? error, StackTrace? stackTrace, bool showDetails = false, String? title, IconData? icon}) async {
     return showDialog(
       context: context,
       builder: (context) => ErrorDialog(
@@ -16,12 +16,16 @@ class ErrorHandler {
         error: error,
         stackTrace: stackTrace,
         showDetails: showDetails,
+        title: title,
+        icon: icon,
       ),
     );
   }
 }
 
 class ErrorDialog extends StatefulWidget {
+  final String? title;
+  final IconData? icon;
   final String errorMessage;
   final Object? error;
   final StackTrace? stackTrace;
@@ -32,7 +36,9 @@ class ErrorDialog extends StatefulWidget {
     required this.errorMessage,
     this.error,
     this.stackTrace,
-    this.showDetails = false
+    this.showDetails = false,
+    this.title,
+    this.icon
   });
 
   @override
@@ -105,13 +111,13 @@ class _ErrorDialogState extends State<ErrorDialog> {
 
     return AlertDialog(
       icon: Icon(
-        Icons.error,
+        widget.icon ?? Icons.error,
         size: 48, color: Theme.of(context).colorScheme.error
       ),
       constraints: BoxConstraints(
         maxWidth: 600
       ),
-      title: Text(_lm.dialog_error),
+      title: Text(widget.title ?? _lm.dialog_error),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
