@@ -3,7 +3,6 @@ import 'package:vibin_app/dialogs/lyrics_dialog.dart';
 import 'package:vibin_app/discord/discord.dart';
 import 'package:vibin_app/dtos/stream_format.dart';
 import 'package:vibin_app/settings/enums/homepage_section.dart';
-import 'package:vibin_app/settings/enums/metadata_image_size.dart';
 import 'package:vibin_app/settings/enums/track_info_field.dart';
 import 'package:vibin_app/settings/settings_key.dart';
 
@@ -36,8 +35,6 @@ class Settings {
   static final lyricsProvider = StringSettingsKey("lyricsProvider", "LrcLib");
 
   static final linuxEnableDbusMpris = BoolSettingsKey("linuxEnableDbusMpris", true);
-  static final embedImagesAsBase64 = BoolSettingsKey("embedImagesAsBase64", false);
-  static final metadataImageSize = EnumSettingsKey("metadataImageSize", MetadataImageSize.medium, MetadataImageSize.values);
 
   static final enableVolumeNormalization = BoolSettingsKey("enableVolumeNormalization", true);
 
