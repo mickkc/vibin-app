@@ -1351,33 +1351,17 @@ class AudioManager extends BaseAudioHandler with QueueHandler, SeekHandler {
   /// Gets the cover URI for the specified track, embedding as base64 if configured.
   Future<Uri> _getCoverUri(Streamable streamable) async {
 
-    if (_settingsManager.get(Settings.embedImagesAsBase64)) {
-      try {
-        final bytes = await _apiManager.service.getTrackCover(
-            streamable.trackId, _settingsManager.get(Settings.metadataImageSize).pixelSize
-        );
-        if (bytes.data.isNotEmpty) {
-          return Uri.dataFromBytes(bytes.data, mimeType: "image/jpeg");
-        }
-      }
-      catch (e, st) {
-        logger.handle(e, st, "Failed to fetch and embed cover image for track ${streamable.title}");
-      }
-    }
-
     if (streamable.coverChecksum == null) {
       return Uri.parse(
         UrlUtils.getUrl(
           "api/images/default"
-          "?type=track"
-          "&quality=64")); 
+          "?type=track")); 
     } else {
       return Uri.parse(
         UrlUtils.getUrl(
           "api/images/by-checksum/${streamable.coverChecksum}"
           "?sig=${streamable.coverSignature}"
-          "&exp=${streamable.coverExpiration}"
-          "&quality=${_settingsManager.get(Settings.metadataImageSize).pixelSize}")); 
+          "&exp=${streamable.coverExpiration}")); 
     }
 
   }
